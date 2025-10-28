@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "FA77BRMkzc0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\PC_6282__\\Desktop\\Menasy_Baykar_Project\\train-app\\train-app.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC_6282__\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.9\\microsoft.extensions.dependencyinjection.abstractions.9.0.9.nupkg.sha512",
+    "C:\\Users\\PC_6282__\\.nuget\\packages\\microsoft.extensions.options\\9.0.9\\microsoft.extensions.options.9.0.9.nupkg.sha512",
+    "C:\\Users\\PC_6282__\\.nuget\\packages\\microsoft.extensions.primitives\\9.0.9\\microsoft.extensions.primitives.9.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}

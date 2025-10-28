@@ -1,0 +1,54 @@
+@using train_app.Models.ViewModels
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    var users = ViewBag.userInfo as List<UserViewModel> ?? new List<UserViewModel>();
+}
+
+<style>
+    .user-card {
+        transition: transform .2s, box-shadow .2s;
+        border: none;
+    }
+    .user-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Platform Kullanıcıları</h1>
+        <p class="lead text-muted">Topluluğumuzun değerli üyeleriyle tanışın.</p>
+    </div>
+
+    @if (users.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var user in users)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm user-card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title mb-1">@user.FullName</h5>
+                            <p class="card-text text-muted small">@user.EmailAddress</p>
+                            <p class="card-text small">@user.PhoneNumber</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light text-center" role="alert">
+            <i class="bi-info-circle-fill fs-3 d-block mb-2"></i>
+            Henüz görüntülenecek kullanıcı bulunmuyor.
+        </div>
+    }
+
+    <div class="text-center mt-5">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi-arrow-left-circle me-2"></i>Ana Sayfaya Dön
+        </a>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+@using train_app.Models.ViewModels
+@{
+    ViewData["Title"] = "Postlar";
+    var posts = ViewBag.postInfo as List<PostViewModel> ?? new List<PostViewModel>();
+}
+
+<style>
+    .post-card {
+        border: none;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+    .post-card .card-body {
+        display: flex;
+        flex-direction: column;
+    }
+    .post-card .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    .post-card .card-text {
+        flex-grow: 1;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Güncel Postlar</h1>
+        <p class="lead text-muted">Topluluk tarafından paylaşılan en son içerikler.</p>
+    </div>
+
+    @if (posts.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var post in posts)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm post-card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">@post.Title</h5>
+                            <p class="card-text text-muted">@post.Body</p>
+                            <div class="mt-auto pt-3 border-top">
+                                <small class="text-muted">Yazar: @post.UserName</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light text-center" role="alert">
+            <i class="bi-info-circle-fill fs-3 d-block mb-2"></i>
+            Henüz görüntülenecek post bulunmuyor.
+        </div>
+    }
+
+    <div class="text-center mt-5">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi-arrow-left-circle me-2"></i>Ana Sayfaya Dön
+        </a>
+    </div>
+</div>
